@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RAGnite – AI Document Assistant</title>
+  <title>ADTU Pulse – Campus Assistant</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
@@ -16,9 +16,9 @@
 
   <aside class="sidebar glass">
     <div class="brand">
-      <div class="logo">R</div>
+      <div class="logo pulse-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12.5h4.2l2.4-5.8 3.9 12 3-8.6 1.9 2.4H22"/></svg></div>
       <div>
-        <h1>RAGnite</h1>
+        <h1>ADTU <span class="pulse-word">Pulse</span></h1>
         <p data-i18n="tagline"></p>
       </div>
     </div>
@@ -28,6 +28,12 @@
       <div id="langSwitch" class="lang-switch"></div>
     </div>
 
+    <button id="courseCard" class="course-card" type="button" title="Choose the course your answers are for">
+      <span class="course-icon">🎓</span>
+      <span class="course-text"><small>Answers for</small><strong id="courseLabel">Choose your course</strong></span>
+      <span class="course-edit">Change</span>
+    </button>
+
     <label id="dropzone" class="dropzone tilt">
       <input id="fileInput" type="file" multiple accept=".pdf,.docx,.txt,.md" hidden />
       <div class="dz-icon">⬆</div>
@@ -36,15 +42,35 @@
     </label>
     <div id="uploadStatus" class="upload-status"></div>
 
-    <h2><span data-i18n="docs"></span> <span id="docCount" class="count">0</span></h2>
-    <ul id="docList" class="doc-list"></ul>
+    <button id="libOpen" class="lib-card" type="button">
+      <span class="lib-icon">🏛</span>
+      <span class="lib-text">
+        <strong data-i18n="library"></strong>
+        <small><span class="live-dot"></span><span id="libSummary">–</span></small>
+      </span>
+      <span class="lib-badge"><b id="libCount">0</b><small data-i18n="pdfs"></small></span>
+      <span class="lib-arrow">›</span>
+    </button>
+    <div class="sidebar-spacer"></div>
 
     <label class="toggle">
       <input id="autoSpeak" type="checkbox" />
       <span class="switch"></span>
       <span data-i18n="autoSpeak"></span>
     </label>
+    <button id="reqBtn" class="req-btn" type="button">🪪 Access requests <span id="reqCount" class="count">0</span></button>
+    <div id="userBox" class="user-box">
+      <div id="userAvatar" class="avatar">?</div>
+      <div class="user-info">
+        <strong id="userName">…</strong>
+        <small id="userRole"></small>
+      </div>
+      <button id="courseBtn" class="icon-btn" type="button" title="My course">🎓</button>
+      <button id="pwBtn" class="icon-btn" type="button" title="Change password">🔑</button>
+      <button id="logoutBtn" class="icon-btn" type="button" title="Log out">⏻</button>
+    </div>
     <div id="health" class="health"></div>
+    <div class="powered">Powered by <b>RAGnite</b> engine</div>
   </aside>
 
   <main class="chat">
@@ -58,6 +84,7 @@
       </div>
     </div>
 
+    <div class="composer-top"><button id="courseChip" class="course-chip" type="button" title="Change course">🎓 <span id="courseChipText">Choose your course</span> <b>✎</b></button></div>
     <form id="chatForm" class="composer glass">
       <button id="micBtn" type="button" class="mic" title="Voice">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
@@ -69,6 +96,71 @@
       </button>
     </form>
   </main>
+
+  <!-- ADTU library panel -->
+  <div id="libModal" class="modal lib-modal" hidden>
+    <div class="modal-card lib-panel glass">
+      <div class="lib-panel-head">
+        <div>
+          <h3>🏛 <span data-i18n="library"></span> <span id="libCount2" class="count">0</span></h3>
+          <small class="lib-hint"><span class="live-dot"></span><span data-i18n="libraryHint"></span> · <span data-i18n="lastCheck"></span>: <span id="lastCheck">–</span></small>
+        </div>
+        <div class="lib-panel-actions">
+          <button id="syncBtn" class="sync-btn" type="button">⟳ <span data-i18n="syncNow"></span></button>
+          <button id="libClose" class="icon-btn" type="button" title="Close">✕</button>
+        </div>
+      </div>
+      <input id="libSearch" class="lib-search" type="search" autocomplete="off" />
+      <div id="libTabs" class="lib-tabs"></div>
+      <div id="libGrid" class="lib-grid"></div>
+    </div>
+  </div>
+
+  <!-- my course: programme + semester, used to personalise exam answers -->
+  <div id="courseModal" class="modal" hidden>
+    <form id="courseForm" class="modal-card glass">
+      <h3>🎓 My course</h3>
+      <p class="modal-note">ADTU Pulse uses this to give you <b>your</b> exam dates and rules first.</p>
+      <label class="field"><span id="courseProgLabel">Programme</span>
+        <input id="courseProgramme" type="text" list="programmeList" placeholder="e.g. B.Tech Computer Science & Engineering" autocomplete="off" /></label>
+      <label class="field" id="courseSemWrap"><span>Semester <em>(automatic uses the batch in your roll number)</em></span>
+        <select id="courseSemester" class="field-select"></select></label>
+      <div id="courseError" class="login-error" role="alert"></div>
+      <div class="modal-actions">
+        <button id="courseCancel" type="button" class="ghost-btn">Later</button>
+        <button type="submit" class="login-btn">Save</button>
+      </div>
+    </form>
+  </div>
+  <datalist id="programmeList"><option value="B.Tech Computer Science & Engineering"></option><option value="B.Tech Civil Engineering"></option><option value="B.Tech Mechanical Engineering"></option><option value="B.Tech Electronics & Communication Engineering"></option><option value="BCA"></option><option value="MCA"></option><option value="BBA"></option><option value="MBA"></option><option value="B.Sc Radiology & Imaging Technology"></option><option value="B.Sc Medical Laboratory Technology"></option><option value="B.Sc Operation Theatre Technology"></option><option value="Bachelor of Physiotherapy"></option><option value="B.Pharm"></option><option value="B.Sc Nursing"></option><option value="GNM Nursing"></option></datalist>
+
+  <!-- change password -->
+  <div id="pwModal" class="modal" hidden>
+    <form id="pwForm" class="modal-card glass">
+      <h3>Change password</h3>
+      <p id="pwNote" class="modal-note"></p>
+      <label class="field"><span>Current password</span><input id="pwOld" type="password" autocomplete="current-password" required /></label>
+      <label class="field"><span>New password (at least 6 characters)</span><input id="pwNew" type="password" autocomplete="new-password" minlength="6" required /></label>
+      <label class="field"><span>Type the new password again</span><input id="pwNew2" type="password" autocomplete="new-password" minlength="6" required /></label>
+      <div id="pwError" class="login-error" role="alert"></div>
+      <div class="modal-actions">
+        <button id="pwCancel" type="button" class="ghost-btn">Cancel</button>
+        <button type="submit" class="login-btn">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- sign-up requests (faculty / admin) -->
+  <div id="reqModal" class="modal" hidden>
+    <div class="modal-card req-card glass">
+      <div class="req-head">
+        <h3>Access requests</h3>
+        <button id="reqClose" class="icon-btn" type="button" title="Close">✕</button>
+      </div>
+      <p class="modal-note">Check that the photo is a real ADTU ID card and that the name and ID match before approving.</p>
+      <div id="reqList" class="req-list"></div>
+    </div>
+  </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="/i18n.js"></script>

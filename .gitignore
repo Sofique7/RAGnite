@@ -1,8 +1,20 @@
+# secrets
 .env
+
+# python
 venv/
 .venv/
 __pycache__/
 *.pyc
+
+# uploaded files and vector index (created when the app runs)
 data/
+
+# OS / editor
 .DS_Store
 .vscode/
+
+# ADTU PDFs (some come from the student portal) and account lists
+knowledge_base/**/*.pdf
+*_passwords.csv
+students*.csv

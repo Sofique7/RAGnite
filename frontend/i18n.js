@@ -132,3 +132,79 @@ const I18N = {
     language: "ভাষা",
   },
 };
+
+// ---- v2: ADTU library (auto-updated knowledge base) ----
+Object.assign(I18N.en, {
+  tagline: "Live campus notice assistant",
+  welcomeTitle: "Ask anything about ADTU",
+  welcomeText: "ADTU Pulse reads the latest ADTU notices, academic calendars and rules, and keeps them up to date by itself. Ask by typing or speaking; every answer shows the notice it came from.",
+  chips: ["When is the end semester exam?", "When does the winter break start?", "What is the attendance rule?"],
+  library: "ADTU Library",
+  libraryHint: "Auto-updated from adtu.in",
+  myUploads: "Faculty uploads",
+  syncNow: "Sync now",
+  syncing: "Checking adtu.in…",
+  lastCheck: "Last check",
+  never: "not yet",
+  open: "Open PDF",
+  published: "published",
+  newFound: "{n} new document(s) added",
+  upToDate: "Already up to date",
+});
+Object.assign(I18N.hi, {
+  tagline: "कैंपस नोटिस का लाइव सहायक",
+  welcomeTitle: "ADTU के बारे में कुछ भी पूछें",
+  welcomeText: "ADTU Pulse ADTU के नवीनतम नोटिस, एकेडमिक कैलेंडर और नियम पढ़ता है और उन्हें खुद अपडेट रखता है। लिखकर या बोलकर पूछें; हर उत्तर में उसका नोटिस दिखता है।",
+  chips: ["सेमेस्टर परीक्षा कब है?", "शीतकालीन अवकाश कब से है?", "उपस्थिति का नियम क्या है?"],
+  library: "ADTU लाइब्रेरी",
+  libraryHint: "adtu.in से अपने आप अपडेट",
+  myUploads: "फ़ैकल्टी के अपलोड",
+  syncNow: "अभी सिंक करें",
+  syncing: "adtu.in देखा जा रहा है…",
+  lastCheck: "पिछली जाँच",
+  never: "अभी नहीं",
+  open: "PDF खोलें",
+  published: "प्रकाशित",
+  newFound: "{n} नए दस्तावेज़ जोड़े गए",
+  upToDate: "सब अपडेटेड है",
+});
+Object.assign(I18N.bn, {
+  tagline: "ক্যাম্পাস নোটিশের লাইভ সহকারী",
+  welcomeTitle: "ADTU সম্পর্কে যেকোনো প্রশ্ন করুন",
+  welcomeText: "ADTU Pulse ADTU-এর সর্বশেষ নোটিশ, অ্যাকাডেমিক ক্যালেন্ডার ও নিয়ম পড়ে এবং নিজে থেকেই আপডেট রাখে। লিখে বা বলে প্রশ্ন করুন; প্রতিটি উত্তরে নোটিশটি দেখানো হয়।",
+  chips: ["সেমিস্টার পরীক্ষা কবে?", "শীতকালীন ছুটি কবে থেকে?", "উপস্থিতির নিয়ম কী?"],
+  library: "ADTU লাইব্রেরি",
+  libraryHint: "adtu.in থেকে স্বয়ংক্রিয় আপডেট",
+  myUploads: "ফ্যাকাল্টির আপলোড",
+  syncNow: "এখন সিঙ্ক করুন",
+  syncing: "adtu.in দেখা হচ্ছে…",
+  lastCheck: "শেষ যাচাই",
+  never: "এখনও নয়",
+  open: "PDF খুলুন",
+  published: "প্রকাশিত",
+  newFound: "{n}টি নতুন নথি যোগ হয়েছে",
+  upToDate: "সব আপডেট আছে",
+});
+Object.assign(I18N.as, {
+  tagline: "কেম্পাছ জাননীৰ লাইভ সহায়ক",
+  welcomeTitle: "ADTUৰ বিষয়ে যিকোনো প্ৰশ্ন সোধক",
+  welcomeText: "ADTU Pulseএ ADTUৰ শেহতীয়া জাননী, একাডেমিক কেলেণ্ডাৰ আৰু নিয়ম পঢ়ে আৰু নিজেই আপডেট কৰি ৰাখে। লিখি বা কৈ সোধক; প্ৰতিটো উত্তৰত জাননীখন দেখুওৱা হয়।",
+  chips: ["ছেমিষ্টাৰ পৰীক্ষা কেতিয়া?", "শীতকালীন বন্ধ কেতিয়াৰ পৰা?", "উপস্থিতিৰ নিয়ম কি?"],
+  library: "ADTU লাইব্ৰেৰী",
+  libraryHint: "adtu.inৰ পৰা নিজে নিজে আপডেট",
+  myUploads: "ফেকাল্টিৰ আপলোড",
+  syncNow: "এতিয়া ছিংক কৰক",
+  syncing: "adtu.in চোৱা হৈছে…",
+  lastCheck: "শেষ পৰীক্ষা",
+  never: "এতিয়ালৈ নাই",
+  open: "PDF খোলক",
+  published: "প্ৰকাশিত",
+  newFound: "{n}খন নতুন নথি যোগ হ'ল",
+  upToDate: "সকলো আপডেট আছে",
+});
+
+// library panel
+Object.assign(I18N.en, { pdfs: "PDFs", searchLib: "Search notices, calendars, rules…", all: "All", ask: "Ask about it", isNew: "NEW", nothingFound: "Nothing matches your search.", openLib: "Open the library", catNames: { exam: "Exams", "academic-calendar": "Academic calendar", rules: "Rules", notices: "Notices", news: "News", general: "General", uploads: "Faculty uploads" }, askAbout: "What are the important points and dates in \"{t}\"?" });
+Object.assign(I18N.hi, { pdfs: "PDF", searchLib: "नोटिस, कैलेंडर, नियम खोजें…", all: "सभी", ask: "इसके बारे में पूछें", isNew: "नया", nothingFound: "कुछ नहीं मिला।", openLib: "लाइब्रेरी खोलें", catNames: { exam: "परीक्षा", "academic-calendar": "एकेडमिक कैलेंडर", rules: "नियम", notices: "नोटिस", news: "समाचार", general: "सामान्य", uploads: "फ़ैकल्टी अपलोड" }, askAbout: "\"{t}\" में मुख्य बातें और तारीखें क्या हैं?" });
+Object.assign(I18N.bn, { pdfs: "PDF", searchLib: "নোটিশ, ক্যালেন্ডার, নিয়ম খুঁজুন…", all: "সব", ask: "এ বিষয়ে জিজ্ঞাসা করুন", isNew: "নতুন", nothingFound: "কিছু পাওয়া যায়নি।", openLib: "লাইব্রেরি খুলুন", catNames: { exam: "পরীক্ষা", "academic-calendar": "অ্যাকাডেমিক ক্যালেন্ডার", rules: "নিয়ম", notices: "নোটিশ", news: "খবর", general: "সাধারণ", uploads: "ফ্যাকাল্টির আপলোড" }, askAbout: "\"{t}\"-এ গুরুত্বপূর্ণ বিষয় ও তারিখগুলো কী?" });
+Object.assign(I18N.as, { pdfs: "PDF", searchLib: "জাননী, কেলেণ্ডাৰ, নিয়ম বিচাৰক…", all: "সকলো", ask: "এই বিষয়ে সোধক", isNew: "নতুন", nothingFound: "একো পোৱা নগ'ল।", openLib: "লাইব্ৰেৰী খোলক", catNames: { exam: "পৰীক্ষা", "academic-calendar": "একাডেমিক কেলেণ্ডাৰ", rules: "নিয়ম", notices: "জাননী", news: "বাতৰি", general: "সাধাৰণ", uploads: "ফেকাল্টিৰ আপলোড" }, askAbout: "\"{t}\"ত মূল কথা আৰু তাৰিখবোৰ কি?" });

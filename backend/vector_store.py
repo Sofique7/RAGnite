@@ -1,13 +1,18 @@
-"""Step 4 of RAG: store vectors in FAISS and find the closest ones to a question.
-Saved to disk, so documents survive a server restart."""
+"""Step 4 of RAG: store vectors and find the closest ones to a question.
+
+Uses FAISS (fast similarity search by Meta). Vectors and chunk text are
+saved to disk, so uploaded documents survive a server restart.
+"""
 import json
 import threading
+
 import numpy as np
+
 from . import config
 
 try:
     import faiss
-except ImportError:
+except ImportError:  # falls back to plain numpy search if FAISS is missing
     faiss = None
 
 VECTORS_FILE = config.INDEX_DIR / "vectors.npy"
@@ -17,11 +22,12 @@ META_FILE = config.INDEX_DIR / "metadata.json"
 class VectorStore:
     def __init__(self):
         self.lock = threading.Lock()
-        self.vectors = None
-        self.metadata = []
+        self.vectors = None      # numpy array, one row per chunk
+        self.metadata = []       # one dict per chunk: text, page, doc_id, filename
         self.index = None
         self._load()
 
+    # ---------- saving / loading ----------
     def _load(self):
         if VECTORS_FILE.exists() and META_FILE.exists():
             self.vectors = np.load(VECTORS_FILE)
@@ -42,19 +48,23 @@ class VectorStore:
             self.index = None
             return
         if faiss is not None:
-            self.index = faiss.IndexFlatIP(self.vectors.shape[1])
+            self.index = faiss.IndexFlatIP(self.vectors.shape[1])  # inner product = cosine
             self.index.add(self.vectors)
         else:
             self.index = "numpy"
 
-    def add(self, vectors: np.ndarray, metas: list[dict]):
+    # ---------- public methods ----------
+    def add(self, vectors, metas):
         with self.lock:
-            self.vectors = vectors if self.vectors is None else np.vstack([self.vectors, vectors])
+            if self.vectors is None:
+                self.vectors = vectors
+            else:
+                self.vectors = np.vstack([self.vectors, vectors])
             self.metadata.extend(metas)
             self._rebuild_index()
             self._save()
 
-    def search(self, query_vec: np.ndarray, k: int) -> list[dict]:
+    def search(self, query_vec, k):
         with self.lock:
             if self.index is None:
                 return []
@@ -76,7 +86,7 @@ class VectorStore:
                 results.append(item)
             return results
 
-    def delete_document(self, doc_id: str) -> int:
+    def delete_document(self, doc_id):
         with self.lock:
             keep = [i for i, m in enumerate(self.metadata) if m["doc_id"] != doc_id]
             removed = len(self.metadata) - len(keep)
@@ -87,15 +97,22 @@ class VectorStore:
                 self._save()
             return removed
 
-    def list_documents(self) -> list[dict]:
+    def list_documents(self):
         docs = {}
         for m in self.metadata:
             d = docs.setdefault(m["doc_id"], {
                 "doc_id": m["doc_id"], "filename": m["filename"],
                 "chunks": 0, "uploaded_at": m.get("uploaded_at", ""),
+                "source": m.get("source", "upload"), "category": m.get("category", "uploads"),
+                "url": m.get("url", ""), "published": m.get("published", ""),
             })
             d["chunks"] += 1
         return list(docs.values())
+
+    def clear(self):
+        with self.lock:
+            self.vectors, self.metadata, self.index = None, [], None
+            self._save()
 
 
 store = VectorStore()

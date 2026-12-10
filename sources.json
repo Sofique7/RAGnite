@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Academic Calendar",
+    "url": "https://adtu.in/important-links/academic-calendar.html",
+    "category": "academic-calendar",
+    "max_files": 2
+  },
+  {
+    "name": "News and Events",
+    "url": "https://adtu.in/news-and-events/",
+    "category": "news",
+    "max_files": 10
+  },
+  {
+    "name": "Examination Downloads",
+    "url": "https://adtu.in/exam/downloads",
+    "category": "exam",
+    "max_files": 10
+  },
+  {
+    "name": "Examination Ordinance",
+    "url": "https://adtu.in/exam/examination-ordinance",
+    "category": "rules",
+    "max_files": 5
+  },
+  {
+    "name": "Statutes and Ordinances",
+    "pdf": "https://adtu.in/files/Statutes_and_Ordinances.pdf",
+    "category": "rules"
+  }
+]

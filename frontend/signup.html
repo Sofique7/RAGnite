@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADTU Pulse – Request access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="login-page">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <form id="signupForm" class="login-card signup-card glass" autocomplete="on">
+    <div class="brand">
+      <div class="logo pulse-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12.5h4.2l2.4-5.8 3.9 12 3-8.6 1.9 2.4H22"/></svg></div>
+      <div>
+        <h1>ADTU <span class="pulse-word">Pulse</span></h1>
+        <p>Assam down town University<br /><span class="powered">powered by <b>RAGnite</b> engine</span></p>
+      </div>
+    </div>
+
+    <h2 class="login-title">Request access</h2>
+    <p class="login-sub">Upload your ADTU ID card. Faculty check it, and you can sign in once it's approved.</p>
+
+    <div class="role-pick" role="radiogroup" aria-label="I am">
+      <label><input type="radio" name="role" value="student" checked /><span>🎓 Student</span></label>
+      <label><input type="radio" name="role" value="faculty" /><span>👩‍🏫 Faculty</span></label>
+    </div>
+
+    <label class="field">
+      <span id="idLabel">Roll number (as on your ID card)</span>
+      <input id="userId" type="text" placeholder="ADTU/0/2023-27/BCSI/038" autocomplete="username" required />
+      <small id="idHint" class="field-hint"></small>
+    </label>
+
+    <label class="field">
+      <span>Full name</span>
+      <input id="name" type="text" placeholder="As printed on your ID card" autocomplete="name" required />
+    </label>
+
+    <label class="field">
+      <span id="progLabel">Programme</span>
+      <input id="programme" type="text" list="programmeList" placeholder="e.g. B.Tech Computer Science & Engineering" autocomplete="off" />
+      <small class="field-hint" id="semHint"></small>
+    </label>
+    <datalist id="programmeList"><option value="B.Tech Computer Science & Engineering"></option><option value="B.Tech Civil Engineering"></option><option value="B.Tech Mechanical Engineering"></option><option value="B.Tech Electronics & Communication Engineering"></option><option value="BCA"></option><option value="MCA"></option><option value="BBA"></option><option value="MBA"></option><option value="B.Sc Radiology & Imaging Technology"></option><option value="B.Sc Medical Laboratory Technology"></option><option value="B.Sc Operation Theatre Technology"></option><option value="Bachelor of Physiotherapy"></option><option value="B.Pharm"></option><option value="B.Sc Nursing"></option><option value="GNM Nursing"></option></datalist>
+
+    <label class="field">
+      <span>Email <em>(optional)</em></span>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email" />
+    </label>
+
+    <div class="field-row">
+      <label class="field">
+        <span>Password</span>
+        <input id="password" type="password" autocomplete="new-password" minlength="6" required />
+      </label>
+      <label class="field">
+        <span>Confirm</span>
+        <input id="password2" type="password" autocomplete="new-password" minlength="6" required />
+      </label>
+    </div>
+
+    <label id="idDrop" class="id-drop">
+      <input id="idCard" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" hidden />
+      <img id="idPreview" alt="" hidden />
+      <div id="idPrompt">
+        <strong>🪪 ADTU ID card</strong>
+        <span>Clear photo of the front side · JPG, PNG or PDF · max 5 MB</span>
+      </div>
+    </label>
+
+    <div id="signupError" class="login-error" role="alert"></div>
+
+    <button id="signupBtn" class="login-btn" type="submit">Send request →</button>
+
+    <p class="login-help">Already have an account? <a href="/login">Sign in</a></p>
+  </form>
+
+  <div id="done" class="login-card glass done-card" hidden>
+    <div class="done-icon">✓</div>
+    <h2 class="login-title">Request sent</h2>
+    <p id="doneText" class="login-sub"></p>
+    <a class="login-btn" href="/login">Back to sign in</a>
+  </div>
+
+  <script src="/signup.js"></script>
+</body>
+</html>

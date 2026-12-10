@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADTU Pulse – Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="login-page">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <form id="loginForm" class="login-card glass" autocomplete="on">
+    <div class="brand">
+      <div class="logo pulse-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12.5h4.2l2.4-5.8 3.9 12 3-8.6 1.9 2.4H22"/></svg></div>
+      <div>
+        <h1>ADTU <span class="pulse-word">Pulse</span></h1>
+        <p>Assam down town University<br /><span class="powered">powered by <b>RAGnite</b> engine</span></p>
+      </div>
+    </div>
+
+    <h2 class="login-title">Sign in</h2>
+    <p class="login-sub">For ADTU students and faculty only.</p>
+
+    <label class="field">
+      <span>Roll number / Employee ID</span>
+      <input id="userId" name="username" type="text" placeholder="ADTU/0/2023-27/BCSI/038" autocomplete="username" required autofocus />
+    </label>
+
+    <label class="field">
+      <span>Password</span>
+      <div class="pw-wrap">
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <button id="showPw" type="button" class="pw-toggle">Show</button>
+      </div>
+    </label>
+
+    <div id="loginError" class="login-error" role="alert"></div>
+
+    <button id="loginBtn" class="login-btn" type="submit">Sign in →</button>
+
+    <p class="login-help">New ADTU student or faculty? <a href="/signup">Request access with your ID card</a></p>
+    <p class="login-help small">Forgot your password? Ask your department's ADTU Pulse admin to reset it.</p>
+  </form>
+
+  <script src="/login.js"></script>
+</body>
+</html>
